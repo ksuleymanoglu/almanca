@@ -41,7 +41,7 @@ Tabletlerde kullanım mevcut versiyon ile mümkün değil. Talep olursa, ileriki
 
 ## Kursta neler var?
 
-15 ders, 210 kelime ve 73 cümle:
+19 ders, 266 kelime ve 92 cümle:
 
 1. Merhaba, Almanca! (selamlaşma)
 2. Sayı Avcısı (1'den 20'ye sayılar)
@@ -58,6 +58,10 @@ Tabletlerde kullanım mevcut versiyon ile mümkün değil. Talep olursa, ileriki
 13. Günler ve Hava Durumu (günler ve hava)
 14. Evimizi Gezelim (ev)
 15. Ne Yapıyorum? (günlük fiiller)
+16. Alfabe: A – M (harfler ve örnek kelimeler)
+17. Alfabe: N – Z (harfler ve örnek kelimeler)
+18. Hecele Bakalım! (harf harf heceleme)
+19. Ülkeler ve Şehirler (ülke ve şehir adları)
 
 Her ders aynı sırayla ilerler:
 

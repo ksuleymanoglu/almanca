@@ -7,7 +7,7 @@
 // back a little later. Content lives in data.js; progress is kept in localStorage.
 "use strict";
 
-const VERSION = "Sürüm 7"; // shown on the home page, to tell which copy is running
+const VERSION = "Sürüm 8"; // shown on the home page, to tell which copy is running
 const STORE_KEY = "almanca-oyunu-v1";
 const GROUP_SIZE = 5;
 const QUIZ_SIZE = 12;
@@ -554,7 +554,7 @@ function typingBox(step, box, once) {
   return el("div", {},
     el("div", { class: "typing" },
       art ? el("span", { class: `art-label art-${art}` }, art) : null,
-      w.spell ? el("span", { class: "art-label" }, "ich") : null,
+      w.spell && /^ich /.test(w.de) ? el("span", { class: "art-label" }, "ich") : null,
       input),
     el("div", { class: "umlauts" }, ["ä", "ö", "ü", "ß"].map((ch) => el("button", { onclick: () => add(ch) }, ch))),
     el("div", { style: "margin-top:16px" },
