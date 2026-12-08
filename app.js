@@ -463,7 +463,7 @@ function renderQuestion(step, header) {
     prompt = [el("div", { class: "question" }, "Almancası hangisi?"), picNode(w), el("div", { class: "tr" }, w.tr)];
     answer = [choices((o) => o.de, (o) => deNode(o, ""), step.options)];
   } else if (step.type === "pick-tr") {
-    prompt = [el("div", { class: "question" }, "Bu ne demek?"), deNode(w), speakButton(w.de)];
+    prompt = [el("div", { class: "question" }, "Bu ne demek?"), picNode(w), deNode(w), speakButton(w.de)];
     answer = [choices((o) => o.tr, (o) => o.tr, step.options)];
     Speech.say(w.de);
   } else if (step.type === "listen") {
