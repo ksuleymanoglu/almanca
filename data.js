@@ -548,8 +548,8 @@ const LESSONS = [
       { de: "München", tr: "Münih", pic: "🍺", img: "pics/muenchen.svg", note: "ü, Türkçedeki ü gibi. Resimde: Frauenkirche (Kadın Kilisesi)" },
       { de: "Köln", tr: "Köln", pic: "⛪", img: "pics/koeln.svg", note: "ö, Türkçedeki ö gibi. Resimde: Kölner Dom (Köln Katedrali)" },
       { de: "Wien", tr: "Viyana", pic: "🎼", img: "pics/wien.svg", note: "W = v, ie = uzun i: Vin. Resimde: Prater'in dönme dolabı" },
-      { de: "Istanbul", tr: "İstanbul", pic: "🌉", img: "pics/istanbul.svg", note: "Resimde: Ayasofya" },
-      { de: "Ankara", tr: "Ankara", pic: "🏙️", img: "pics/ankara.svg", note: "Türkiye'nin başkenti. Resimde: Anıtkabir" },
+      { de: "Istanbul", tr: "İstanbul", pic: "🌉", img: "pics/istanbul.svg", note: "Resimde: Boğaz Köprüsü" },
+      { de: "Ankara", tr: "Ankara", pic: "🏙️", img: "pics/ankara.svg", note: "Türkiye'nin başkenti. Resimde: Anıtkabir (Atatürk'ün anıt mezarı)" },
       { de: "Paris", tr: "Paris", pic: "🗼", img: "pics/paris.svg", note: "Resimde: Eyfel Kulesi" },
     ],
     sentences: [
