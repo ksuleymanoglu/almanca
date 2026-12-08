@@ -70,6 +70,7 @@ function deNode(w, cls = "de") {
 
 function picNode(w, small) {
   if (w.sw) return el("div", { class: small ? "swatch small" : "swatch", style: `background:${w.sw}` });
+  if (w.img) return el("img", { class: small ? "flag small" : "flag", src: w.img, alt: "" });
   const isText = /^[0-9]+$/.test(w.pic);
   if (small) return el("span", { class: "opic" }, w.pic);
   return el("div", { class: isText ? "bigpic text" : "bigpic" }, w.pic);

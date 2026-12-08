@@ -5,6 +5,7 @@
 //   de    the German, with its article for nouns ("der Hund"); the article is read from here
 //   tr    the Turkish meaning
 //   pic   an emoji (or short text such as "7") shown as its picture
+//   img   a picture file shown instead of an emoji (flags); pic is the fallback text
 //   sw    a colour swatch shown instead of an emoji (the colours lesson)
 //   spell the word to spell or type, when de is a phrase ("ich spiele" -> "spiele")
 //   note  a pronunciation tip shown on the learn card (Turkish)
@@ -532,16 +533,16 @@ const LESSONS = [
     pic: "🌍",
     tip: "Ülke adlarının çoğu artikelsizdir: Deutschland, Frankreich. Sadece birkaçında artikel vardır: die Türkei, die Schweiz. Şehirler için 'in' (-de) kullanılır: in Berlin.",
     words: [
-      { de: "Deutschland", tr: "Almanya", pic: "🥨" },
-      { de: "die Türkei", tr: "Türkiye", pic: "🕌" },
-      { de: "Österreich", tr: "Avusturya", pic: "🎻" },
-      { de: "die Schweiz", tr: "İsviçre", pic: "🧀" },
-      { de: "Frankreich", tr: "Fransa", pic: "🥖" },
-      { de: "Italien", tr: "İtalya", pic: "🍕" },
-      { de: "Spanien", tr: "İspanya", pic: "💃" },
-      { de: "England", tr: "İngiltere", pic: "💂" },
-      { de: "Griechenland", tr: "Yunanistan", pic: "🏛️" },
-      { de: "Polen", tr: "Polonya", pic: "🦅" },
+      { de: "Deutschland", tr: "Almanya", pic: "🏳️", img: "flags/de.svg" },
+      { de: "die Türkei", tr: "Türkiye", pic: "🏳️", img: "flags/tr.svg" },
+      { de: "Österreich", tr: "Avusturya", pic: "🏳️", img: "flags/at.svg" },
+      { de: "die Schweiz", tr: "İsviçre", pic: "🏳️", img: "flags/ch.svg" },
+      { de: "Frankreich", tr: "Fransa", pic: "🏳️", img: "flags/fr.svg" },
+      { de: "Italien", tr: "İtalya", pic: "🏳️", img: "flags/it.svg" },
+      { de: "Spanien", tr: "İspanya", pic: "🏳️", img: "flags/es.svg" },
+      { de: "England", tr: "İngiltere", pic: "🏳️", img: "flags/en.svg" },
+      { de: "Griechenland", tr: "Yunanistan", pic: "🏳️", img: "flags/gr.svg" },
+      { de: "Polen", tr: "Polonya", pic: "🏳️", img: "flags/pl.svg" },
       { de: "Berlin", tr: "Berlin", pic: "🐻", note: "Almanya'nın başkenti" },
       { de: "Hamburg", tr: "Hamburg", pic: "⚓", note: "Büyük bir liman şehri" },
       { de: "München", tr: "Münih", pic: "🍺", note: "ü, Türkçedeki ü gibi" },
