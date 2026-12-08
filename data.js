@@ -518,7 +518,7 @@ const LESSONS = [
       { de: "die Rose", tr: "gül", pic: "🌹", note: "Heceleme: er – o – es – e" },
       { de: "das Auto", tr: "araba", pic: "🚗", note: "Heceleme: a – u – te – o" },
       { de: "der Baum", tr: "ağaç", pic: "🌳", note: "Heceleme: be – a – u – em" },
-      { de: "der Tisch", tr: "masa", pic: "🪑", note: "Heceleme: te – i – es – tse – ha" },
+      { de: "der Tisch", tr: "masa", pic: "🪑", img: "pics/tisch.svg", note: "Heceleme: te – i – es – tse – ha" },
     ],
     sentences: [
       { de: "Wie schreibt man Ball?", tr: "Ball nasıl yazılır?" },
