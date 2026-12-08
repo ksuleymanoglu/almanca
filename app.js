@@ -468,7 +468,7 @@ function renderQuestion(step, header) {
     Speech.say(w.de);
   } else if (step.type === "listen") {
     prompt = [el("div", { class: "question" }, "Dinle ve doğru resmi seç!"), speakButton(w.de, true)];
-    answer = [choices((o) => o.tr, (o) => [picNode(o, true), el("span", { class: "otr" }, o.tr)], step.options)];
+    answer = [choices((o) => o.tr, (o) => picNode(o, true), step.options)];
     setTimeout(() => Speech.say(w.de), 300);
   } else if (step.type === "article") {
     const art = article(w);

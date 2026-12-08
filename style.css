@@ -136,7 +136,6 @@ button {
   border: 3px solid var(--line); font-size: 1.2rem; font-weight: bold; box-shadow: var(--shadow);
 }
 .opt .opic { font-size: 2rem; display: block; line-height: 1.2; }
-.opt .otr { font-weight: normal; font-size: 1rem; color: var(--muted); }
 .opt:hover:not(:disabled) { border-color: var(--accent); }
 .opt:disabled { cursor: default; }
 .opt.correct { background: var(--good-bg); border-color: var(--good); }
@@ -219,7 +218,6 @@ button {
   .split .answer .options:has(.art) { grid-template-columns: repeat(3, 1fr); }
   .split .opt { min-height: clamp(64px, 16vh, 160px); font-size: clamp(1.35rem, 4vh, 2.5rem); }
   .split .opt .opic { font-size: clamp(2rem, 9vh, 5.2rem); }
-  .split .opt .otr { font-size: clamp(1rem, 2.6vh, 1.5rem); }
   .split .opt.art { font-size: clamp(1.6rem, 5vh, 3rem); }
   .split .slot { width: clamp(50px, 8vh, 76px); height: clamp(58px, 9.5vh, 88px); font-size: clamp(1.6rem, 4.4vh, 2.6rem); }
   .split .tile { min-width: clamp(50px, 8vh, 76px); height: clamp(58px, 9.5vh, 88px); font-size: clamp(1.5rem, 4.2vh, 2.5rem); }
