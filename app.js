@@ -68,6 +68,11 @@ function deNode(w, cls = "de") {
     art ? el("span", { class: `art-${art}` }, art + " ") : null, bare(w));
 }
 
+// Words spelled the same in Turkish (Paris, Berlin, Pizza ...) must not show their Turkish
+// meaning next to the picture: it would be the German answer written out.
+const sameAsTurkish = (w) => w.tr.toLowerCase() === bare(w).toLowerCase();
+const trLine = (w) => (sameAsTurkish(w) ? null : el("div", { class: "tr" }, w.tr));
+
 function picNode(w, small) {
   if (w.sw) return el("div", { class: small ? "swatch small" : "swatch", style: `background:${w.sw}` });
   if (w.img) return el("img", { class: small ? "flag small" : "flag", src: w.img, alt: "" });
@@ -236,7 +241,7 @@ function quizTypes(w) {
   if (article(w)) types.push("article");
   const spell = spellWord(w);
   if (spell && spell.length <= 10) types.push("spell");
-  types.push("pick-tr");
+  if (!sameAsTurkish(w)) types.push("pick-tr");
   if (spell && spell.length <= 12) types.push("type");
   return types;
 }
@@ -266,7 +271,7 @@ function startLesson(lesson) {
       text: "Her kelimeye bak, dinle ve yüksek sesle tekrar et. Sonra küçük bir alıştırma yapacağız.",
     });
     group.forEach((w) => steps.push({ kind: "learn", word: w, phase: "📚 Öğren" }));
-    shuffle(group).forEach((w, i) => steps.push({ kind: "q", type: i % 2 ? "pick-tr" : "pick-de", word: w, options: 3, phase: "✏️ Alıştırma" }));
+    shuffle(group).forEach((w, i) => steps.push({ kind: "q", type: i % 2 && !sameAsTurkish(w) ? "pick-tr" : "pick-de", word: w, options: 3, phase: "✏️ Alıştırma" }));
   });
   steps.push({
     kind: "stage", phase: "🏆 Sınav", icon: "🏆", title: "Sınav zamanı!",
@@ -383,7 +388,7 @@ function renderLearn(step, header) {
     split(
       [picNode(w)],
       [deNode(w),
-        el("div", { class: "tr" }, w.tr),
+        trLine(w),
         w.note ? el("div", { class: "note" }, w.note) : null,
         speakButton(w.de),
         navButtons("Sıradaki ▶")]));
@@ -460,7 +465,7 @@ function renderQuestion(step, header) {
   }
 
   if (step.type === "pick-de") {
-    prompt = [el("div", { class: "question" }, "Almancası hangisi?"), picNode(w), el("div", { class: "tr" }, w.tr)];
+    prompt = [el("div", { class: "question" }, "Almancası hangisi?"), picNode(w), trLine(w)];
     answer = [choices((o) => o.de, (o) => deNode(o, ""), step.options)];
   } else if (step.type === "pick-tr") {
     prompt = [el("div", { class: "question" }, "Bu ne demek?"), picNode(w), deNode(w), speakButton(w.de)];
@@ -483,13 +488,13 @@ function renderQuestion(step, header) {
       settle(step, chosen === art, box);
     })));
     prompt = [el("div", { class: "question" }, "Artikeli hangisi: der, die, das?"),
-      picNode(w), el("div", { class: "de", lang: "de" }, bare(w)), el("div", { class: "tr" }, w.tr)];
+      picNode(w), el("div", { class: "de", lang: "de" }, bare(w)), trLine(w)];
     answer = [el("div", { class: "options" }, buttons)];
   } else if (step.type === "spell") {
-    prompt = [el("div", { class: "question" }, "Harfleri sırayla dizerek kelimeyi yaz!"), picNode(w), el("div", { class: "tr" }, w.tr)];
+    prompt = [el("div", { class: "question" }, "Harfleri sırayla dizerek kelimeyi yaz!"), picNode(w), trLine(w)];
     answer = [spellPuzzle(step, box, once)];
   } else if (step.type === "type") {
-    prompt = [el("div", { class: "question" }, "Almancasını yaz!"), picNode(w), el("div", { class: "tr" }, w.tr)];
+    prompt = [el("div", { class: "question" }, "Almancasını yaz!"), picNode(w), trLine(w)];
     answer = [typingBox(step, box, once)];
   }
   show(...header, split(prompt, [...answer, box]));
