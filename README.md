@@ -2,7 +2,7 @@
 
 Almancaya sıfırdan başlayan, Türkçe konuşan çocuklar için bir Almanca kursu. 
 
-<img width="900" alt="Almanca Öğren ana sayfası: 19 ders" src="docs/home.png" />
+<img width="900" alt="Almanca Öğren ana sayfası: 20 ders" src="docs/home.png" />
 
 ## Bilgisayara indirme
 
