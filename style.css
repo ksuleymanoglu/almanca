@@ -171,12 +171,25 @@ button {
 .umlauts { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
 .umlauts button { width: 56px; height: 56px; border-radius: 12px; background: var(--panel); border: 2px solid var(--line); font-size: 1.5rem; font-weight: bold; }
 
+/* Listening passages */
+.proof { font-weight: normal; margin-top: 6px; }
+.passage-read { font-size: 1.2rem; text-align: left; background: var(--bg); border-radius: 16px; padding: 14px 18px; margin: 10px 0; }
+.passage-lines { display: grid; gap: 6px; margin: 8px 0; }
+.passage-line {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; align-items: center; text-align: left;
+  padding: 5px 14px; background: var(--bg); border: 2px solid var(--line); border-radius: 12px; font-size: 1rem; line-height: 1.25;
+}
+.passage-line:hover { border-color: var(--accent); }
+.line-de { font-weight: bold; }
+.line-tr { color: var(--muted); }
+
 /* End screen */
 .bigstars { font-size: 3.6rem; letter-spacing: 6px; margin: 10px 0; }
 .dim { opacity: 0.25; filter: grayscale(1); }
 .tipbox { background: #fff3c4; border-radius: 16px; padding: 14px 18px; margin: 16px 0; text-align: left; }
 
 @media (max-width: 480px) {
+  .passage-line { grid-template-columns: 1fr; }
   body { font-size: 18px; }
   .de { font-size: 1.8rem; }
   .bigpic { font-size: 4rem; }

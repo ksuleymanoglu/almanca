@@ -10,6 +10,10 @@
 //   spell the word to spell or type, when de is a phrase ("ich spiele" -> "spiele")
 //   note  a pronunciation tip shown on the learn card (Turkish)
 // A sentence is { de, tr }. A lesson's tip is shown before it starts.
+// A lesson may also have passages, short texts to listen to and answer questions about:
+//   lines      the sentences of the text, in order, each { de, tr }
+//   questions  { ask, options, line }: the first option is the right one (they are shuffled
+//              on screen), and line is the index of the sentence that holds the answer
 
 const LESSONS = [
   {
@@ -558,6 +562,82 @@ const LESSONS = [
       { de: "Paris ist in Frankreich.", tr: "Paris Fransa'dadır." },
       { de: "Wien ist in Österreich.", tr: "Viyana Avusturya'dadır." },
       { de: "Wo wohnst du?", tr: "Nerede yaşıyorsun?" },
+    ],
+  },
+  {
+    id: "tanitma",
+    title: "Kendini Tanıt",
+    pic: "🙋",
+    tip: "Başka birini anlatırken fiil çoğunlukla -t ile biter: ich komme → er kommt, ich wohne → er wohnt. Dikkat: ich bin → er ist! Mesleğini söylerken artikel kullanma: Ich bin Lehrer.",
+    words: [
+      { de: "Herr", tr: "Bay", pic: "👨‍💼", note: "Soyadından önce söylenir: Herr Demir = Demir Bey" },
+      { de: "Frau", tr: "Bayan", pic: "👩‍💼", note: "Soyadından önce söylenir: Frau Demir = Demir Hanım" },
+      { de: "die Klasse", tr: "sınıf", pic: "🏫", img: "pics/klasse.svg" },
+      { de: "der Schüler", tr: "öğrenci", pic: "🎒", img: "pics/schueler.svg", note: "Kız öğrenci: die Schülerin" },
+      { de: "auch", tr: "de / da", pic: "➕", note: "au = av, ch = gırtlaktan h" },
+      { de: "ich spreche", tr: "konuşuyorum", pic: "🗣️", spell: "spreche", note: "Kelime başında sp = şp" },
+      { de: "Deutsch", tr: "Almanca", pic: "🏳️", img: "flags/de.svg", note: "eu = oy, tsch = ç" },
+      { de: "Englisch", tr: "İngilizce", pic: "🏳️", img: "flags/en.svg", note: "sch = ş" },
+      { de: "Türkisch", tr: "Türkçe", pic: "🏳️", img: "flags/tr.svg", note: "sch = ş" },
+      { de: "ein bisschen", tr: "biraz", pic: "🤏", note: "bisschen = bis + hyen (yumuşak h)" },
+      { de: "er", tr: "o (erkek)", pic: "👦", img: "pics/er.svg" },
+      { de: "sie", tr: "o (kız / kadın)", pic: "👧", img: "pics/sie.svg", note: "Kelime başında s = z, ie = uzun i" },
+      { de: "er heißt ...", tr: "onun adı ...", pic: "📛", img: "pics/er-heisst.svg" },
+      { de: "er kommt aus ...", tr: "o ...'den geliyor", pic: "🌍", img: "pics/er-kommt.svg" },
+      { de: "er wohnt in ...", tr: "o ...'de yaşıyor", pic: "🏠", img: "pics/er-wohnt.svg" },
+      { de: "super", tr: "süper", pic: "🌟", note: "Mir geht es super! = Çok iyiyim!" },
+    ],
+    sentences: [
+      { de: "Ich bin Lehrer.", tr: "Ben öğretmenim." },
+      { de: "Ich spreche Türkisch und Deutsch.", tr: "Türkçe ve Almanca konuşuyorum." },
+      { de: "Ich spreche ein bisschen Englisch.", tr: "Biraz İngilizce konuşuyorum." },
+      { de: "Mein Freund heißt Paul.", tr: "Arkadaşımın adı Paul." },
+      { de: "Er kommt aus Deutschland.", tr: "O, Almanya'dan geliyor." },
+      { de: "Sie wohnt auch in Konya.", tr: "O da Konya'da yaşıyor." },
+      { de: "In meiner Klasse sind zwanzig Schüler.", tr: "Sınıfımda yirmi öğrenci var." },
+    ],
+    passages: [
+      {
+        title: "Lukas kendini tanıtıyor",
+        pic: "👦",
+        lines: [
+          { de: "Hallo! Ich heiße Lukas.", tr: "Merhaba! Benim adım Lukas." },
+          { de: "Ich bin elf Jahre alt.", tr: "On bir yaşındayım." },
+          { de: "Ich komme aus Österreich und wohne in Wien.", tr: "Avusturya'dan geliyorum ve Viyana'da yaşıyorum." },
+          { de: "Ich spreche Deutsch und ein bisschen Englisch.", tr: "Almanca ve biraz İngilizce konuşuyorum." },
+          { de: "Meine Schwester heißt Emma.", tr: "Kız kardeşimin adı Emma." },
+          { de: "Sie ist sieben Jahre alt.", tr: "O, yedi yaşında." },
+          { de: "Heute geht es mir super. Tschüss!", tr: "Bugün çok iyiyim. Hoşça kal!" },
+        ],
+        questions: [
+          { ask: "Lukas kaç yaşında?", options: ["11", "7", "12"], line: 1 },
+          { ask: "Lukas nerede yaşıyor?", options: ["Viyana", "Berlin", "Hamburg"], line: 2 },
+          { ask: "Lukas hangi dilleri konuşuyor?", options: ["Almanca ve İngilizce", "Almanca ve Türkçe", "Türkçe ve İngilizce"], line: 3 },
+          { ask: "Emma kim?", options: ["Kız kardeşi", "Annesi", "Öğretmeni"], line: 4 },
+          { ask: "Lukas bugün nasıl?", options: ["Çok iyi", "Yorgun", "Üzgün"], line: 6 },
+        ],
+      },
+      {
+        title: "Herr Demir kendini tanıtıyor",
+        pic: "👨‍🏫",
+        lines: [
+          { de: "Guten Tag! Ich bin Herr Demir.", tr: "İyi günler! Ben Demir Bey." },
+          { de: "Ich bin Lehrer.", tr: "Ben öğretmenim." },
+          { de: "Ich komme aus der Türkei und wohne in Ankara.", tr: "Türkiye'den geliyorum ve Ankara'da yaşıyorum." },
+          { de: "Ich spreche Türkisch, Englisch und ein bisschen Deutsch.", tr: "Türkçe, İngilizce ve biraz Almanca konuşuyorum." },
+          { de: "In meiner Klasse sind fünfzehn Schüler.", tr: "Sınıfımda on beş öğrenci var." },
+          { de: "Mein Freund heißt Felix.", tr: "Arkadaşımın adı Felix." },
+          { de: "Er kommt aus Deutschland und ist auch Lehrer.", tr: "O, Almanya'dan geliyor ve o da öğretmen." },
+          { de: "Er wohnt in Köln.", tr: "O, Köln'de yaşıyor." },
+        ],
+        questions: [
+          { ask: "Herr Demir nerede yaşıyor?", options: ["Ankara", "İstanbul", "Köln"], line: 2 },
+          { ask: "Herr Demir hangi dili sadece biraz konuşuyor?", options: ["Almanca", "İngilizce", "Türkçe"], line: 3 },
+          { ask: "Sınıfında kaç öğrenci var?", options: ["15", "20", "5"], line: 4 },
+          { ask: "Felix'in mesleği ne?", options: ["Öğretmen", "Öğrenci", "Aşçı"], line: 6 },
+          { ask: "Felix nerede yaşıyor?", options: ["Köln", "Ankara", "Berlin"], line: 7 },
+        ],
+      },
     ],
   },
 ];

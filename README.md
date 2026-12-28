@@ -41,7 +41,7 @@ Tabletlerde kullanım mevcut versiyon ile mümkün değil. Talep olursa, ileriki
 
 ## Kursta neler var?
 
-19 ders, 266 kelime ve 92 cümle:
+20 ders, 282 kelime, 99 cümle ve 2 dinleme metni:
 
 1. Merhaba, Almanca! (selamlaşma)
 2. Sayı Avcısı (1'den 20'ye sayılar)
@@ -62,6 +62,7 @@ Tabletlerde kullanım mevcut versiyon ile mümkün değil. Talep olursa, ileriki
 17. Alfabe: N – Z (harfler ve örnek kelimeler)
 18. Hecele Bakalım! (harf harf heceleme)
 19. Ülkeler ve Şehirler (ülke ve şehir adları)
+20. Kendini Tanıt (kendini ve başkasını tanıtma, diller; dinleme metinleri)
 
 Her ders aynı sırayla ilerler:
 
@@ -69,6 +70,7 @@ Her ders aynı sırayla ilerler:
 2. **Alıştırma:** Her gruptan hemen sonra, her kelime için kolay bir soru gelir.
 3. **Sınav:** 12 karışık soru. Almancasını seçme, anlamını seçme, dinleme, der/die/das, harf kartlarıyla yazma ve klavyeyle yazma. İlk denemede doğru verilen cevaplar en fazla üç yıldız kazandırır.
 4. **Cümleler:** Kelime kartlarından kısa Almanca cümleler kurulur.
+5. **Dinleme** (yalnızca 20. derste): Kısa bir metin dinlenir ve sorular cevaplanır. Sonunda metin Türkçesiyle birlikte gösterilir.
 
 Yanlış cevap hiçbir zaman cezalandırılmaz. Doğru cevap gösterilir ve soru biraz sonra yeniden sorulur. Bir dersi bitirmek bir sonrakini açar. İki ders bitince **Karışık Tekrar** kartı çıkar.
 
