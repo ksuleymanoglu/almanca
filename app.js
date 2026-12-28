@@ -1,13 +1,14 @@
-// Almanca Öğren: every lesson runs the same four steps.
+// Almanca Öğren: every lesson runs the same steps.
 //   1. Öğren      new words in groups of five, each with picture, meaning and sound
 //   2. Alıştırma  one easy question per word, straight after its group
 //   3. Sınav      a mixed quiz on the whole lesson; first-try answers earn the stars
 //   4. Cümleler   build short German sentences from word tiles
+//   5. Dinleme    listen to a short text and answer questions (lessons with passages only)
 // A wrong answer is never punished: the right answer is shown and the question comes
 // back a little later. Content lives in data.js; progress is kept in localStorage.
 "use strict";
 
-const VERSION = "Sürüm 8"; // shown on the home page, to tell which copy is running
+const VERSION = "Sürüm 9"; // shown on the home page, to tell which copy is running
 const STORE_KEY = "almanca-oyunu-v1";
 const GROUP_SIZE = 5;
 const QUIZ_SIZE = 12;
@@ -103,6 +104,7 @@ let progress = loadProgress();
 const Speech = {
   ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
   voice: null,
+  reading: false, // true while a whole passage is being read out
   init() {
     if (!this.ok) return;
     const pick = () => {
@@ -115,15 +117,31 @@ const Speech = {
     if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pick);
   },
   say(text) {
+    this.play([text]);
+    this.reading = false;
+  },
+  // Read a passage sentence by sentence: Chrome can cut off one long piece of speech.
+  sayAll(texts) {
+    this.play(texts);
+    this.reading = true;
+  },
+  play(texts) {
     if (!this.ok) return;
     try {
       speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ""));
-      u.lang = "de-DE";
-      if (this.voice) u.voice = this.voice;
-      u.rate = 0.85;
-      speechSynthesis.speak(u);
+      for (const text of texts) {
+        const u = new SpeechSynthesisUtterance(text.replace(/\.\.\./g, ""));
+        u.lang = "de-DE";
+        if (this.voice) u.voice = this.voice;
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+      }
     } catch (e) { /* no sound is fine */ }
+  },
+  // Stop a passage when the child leaves its screen.
+  stopReading() {
+    if (this.ok && this.reading) speechSynthesis.cancel();
+    this.reading = false;
   },
 };
 
@@ -142,6 +160,7 @@ let screen = "home";
 let session = null;
 
 function show(...nodes) {
+  Speech.stopReading();
   app.replaceChildren(...nodes.filter((n) => n != null && n !== false));
   window.scrollTo(0, 0);
 }
@@ -279,11 +298,29 @@ function startLesson(lesson) {
   });
   steps.push(...buildQuiz(words, QUIZ_SIZE, "🏆 Sınav"));
   steps.push({
-    kind: "stage", phase: "🧩 Cümleler", icon: "🧩", title: "Son bölüm: Cümleler",
+    kind: "stage", phase: "🧩 Cümleler", icon: "🧩", title: lesson.passages ? "Şimdi cümleler!" : "Son bölüm: Cümleler",
     text: "Türkçe cümleyi oku. Almanca kelimelere doğru sırayla dokunarak cümleyi kur.",
   });
   shuffle(lesson.sentences).forEach((s) => steps.push({ kind: "sentence", sentence: s, phase: "🧩 Cümleler" }));
+  if (lesson.passages) steps.push(...passageSteps(lesson.passages));
   runSession({ lesson, steps });
+}
+
+// Each passage: listen to it, answer its questions, then read the text with its meaning.
+function passageSteps(passages) {
+  const phase = "🎧 Dinleme";
+  const steps = [{
+    kind: "stage", phase, icon: "🎧", title: "Son bölüm: Dinleme",
+    text: Speech.voice
+      ? "Kısa bir metin dinleyecek ve soruları cevaplayacaksın. Her kelimeyi anlaman gerekmez. İstediğin kadar tekrar dinle!"
+      : "Almanca ses bulunamadı, bu yüzden metni okuyacak ve soruları cevaplayacaksın.",
+  }];
+  for (const passage of passages) {
+    steps.push({ kind: "passage", passage, phase });
+    passage.questions.forEach((question) => steps.push({ kind: "passage-q", passage, question, phase }));
+    steps.push({ kind: "passage-text", passage, phase });
+  }
+  return steps;
 }
 
 function startReview() {
@@ -306,9 +343,12 @@ function renderIntro(lesson) {
       [el("div", { class: "bigpic" }, lesson.pic),
         el("p", { class: "muted" }, `${index + 1}. ders`),
         el("h1", {}, lesson.title),
-        el("p", {}, `${lesson.words.length} yeni kelime ve ${lesson.sentences.length} cümle.`)],
+        el("p", {}, lesson.passages
+          ? `${lesson.words.length} yeni kelime, ${lesson.sentences.length} cümle ve ${lesson.passages.length} dinleme metni.`
+          : `${lesson.words.length} yeni kelime ve ${lesson.sentences.length} cümle.`)],
       [el("div", { class: "steps" },
-        el("span", {}, "📚 Öğren"), el("span", {}, "✏️ Alıştır"), el("span", {}, "🏆 Sınav"), el("span", {}, "🧩 Cümleler")),
+        el("span", {}, "📚 Öğren"), el("span", {}, "✏️ Alıştır"), el("span", {}, "🏆 Sınav"), el("span", {}, "🧩 Cümleler"),
+        lesson.passages ? el("span", {}, "🎧 Dinleme") : null),
       el("div", { class: "tipbox" }, el("strong", {}, "💡 İpucu: "), lesson.tip),
       el("button", { class: "btn big", onclick: renderStep }, "Başla!")]),
   );
@@ -350,7 +390,12 @@ function next() {
 // Put a missed question back a few steps later so the child meets it again.
 function requeue(step) {
   const copy = { ...step, quiz: false, retry: true, settled: false };
-  const at = Math.min(session.i + 4, session.steps.length);
+  let at = Math.min(session.i + 4, session.steps.length);
+  // A passage question comes back before the text and its meaning are shown.
+  if (step.kind === "passage-q") {
+    const text = session.steps.findIndex((s, i) => i > session.i && s.kind === "passage-text" && s.passage === step.passage);
+    if (text > 0) at = Math.min(at, text);
+  }
   session.steps.splice(at, 0, copy);
 }
 
@@ -358,11 +403,14 @@ function renderStep() {
   const step = session.steps[session.i];
   if (!step) return renderEnd();
   // Cards have ◀ Geri next to their forward button; questions get it in the top bar.
-  const backOnTop = (step.kind === "q" || step.kind === "sentence") && (session.i > 0 || session.lesson);
+  const backOnTop = (step.kind === "q" || step.kind === "sentence" || step.kind === "passage-q") && (session.i > 0 || session.lesson);
   const header = [frame(session.i / session.steps.length, backOnTop), el("div", { class: "phase" }, step.phase)];
   if (step.kind === "stage") return renderStage(step, header);
   if (step.kind === "learn") return renderLearn(step, header);
   if (step.kind === "sentence") return renderSentence(step, header);
+  if (step.kind === "passage") return renderPassage(step, header);
+  if (step.kind === "passage-q") return renderPassageQuestion(step, header);
+  if (step.kind === "passage-text") return renderPassageText(step, header);
   return renderQuestion(step, header);
 }
 
@@ -612,6 +660,84 @@ function renderSentence(step, header) {
       [el("div", { class: "question" }, "Bu cümleyi Almanca kur:"),
         el("div", { class: "sentence-tr" }, `“${s.tr}”`)],
       [line, el("div", { class: "tiles" }, tileButtons), box]));
+}
+
+// ---------------------------------------------------------------- listening passages
+
+const readPassage = (passage) => Speech.sayAll(passage.lines.map((l) => l.de));
+
+// The button that plays the whole text or, without a German voice, the text itself.
+function passageSource(passage) {
+  if (!Speech.voice) return el("div", { class: "passage-read", lang: "de" }, passage.lines.map((l) => l.de).join(" "));
+  return el("button", {
+    class: "speak huge", "aria-label": "Metni dinle", title: "Metni dinle",
+    onclick: () => readPassage(passage),
+  }, "🔊");
+}
+
+function renderPassage(step, header) {
+  const p = step.passage;
+  show(...header,
+    split(
+      [el("div", { class: "question" }, p.title), passageSource(p)],
+      [el("div", { class: "bigpic" }, p.pic),
+        el("p", {}, Speech.voice ? "Metni dikkatle dinle. Bir kez daha dinlemek için 🔊 düğmesine bas." : "Metni dikkatle oku."),
+        navButtons("Sorulara geç ▶")]));
+  if (Speech.voice) readPassage(p);
+}
+
+function renderPassageQuestion(step, header) {
+  const { passage, question } = step;
+  const line = passage.lines[question.line];
+  const answer = question.options[0];
+  const box = el("div");
+  let finished = false;
+  const opts = shuffle(question.options);
+  const buttons = opts.map((o) => el("button", { class: "opt" }, o));
+  buttons.forEach((b, k) => b.addEventListener("click", () => {
+    if (finished) return;
+    finished = true;
+    buttons.forEach((x, j) => {
+      x.disabled = true;
+      if (opts[j] === answer) x.classList.add("correct");
+    });
+    const first = !step.settled;
+    step.settled = true;
+    // Show and say the sentence that holds the answer.
+    const proof = el("div", { class: "proof" }, el("span", { lang: "de" }, line.de), ` = ${line.tr}`);
+    Speech.say(line.de);
+    if (opts[k] === answer) {
+      feedbackRight(box, next, proof);
+    } else {
+      b.classList.add("wrong");
+      if (first) requeue(step);
+      feedbackWrong(box, answer, next, proof);
+    }
+  }));
+  show(...header,
+    split(
+      [el("div", { class: "question" }, question.ask), passageSource(passage)],
+      [el("div", { class: "options" }, buttons), box]));
+}
+
+// The whole text with its meaning. Pressing a sentence reads it out.
+function renderPassageText(step, header) {
+  const p = step.passage;
+  show(...header,
+    split(
+      [el("div", { class: "question" }, p.title), el("div", { class: "bigpic" }, p.pic),
+        Speech.voice ? speakPassageButton(p) : null],
+      [el("p", {}, Speech.ok ? "Metin buydu! Dinlemek istediğin cümleye dokun." : "Metin buydu!"),
+        el("div", { class: "passage-lines" }, p.lines.map((l) => el("button", { class: "passage-line", onclick: () => Speech.say(l.de) },
+          el("span", { class: "line-de", lang: "de" }, l.de), el("span", { class: "line-tr" }, l.tr)))),
+        navButtons("Devam ▶")]));
+}
+
+function speakPassageButton(passage) {
+  return el("button", {
+    class: "speak", "aria-label": "Metni dinle", title: "Metni dinle",
+    onclick: () => readPassage(passage),
+  }, "🔊");
 }
 
 // ---------------------------------------------------------------- the end
