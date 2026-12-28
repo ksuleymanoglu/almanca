@@ -35,6 +35,20 @@ Kazanılan yıldızlar ve açılan dersler o bilgisayardaki tarayıcıya kaydedi
 - Tarayıcının geçmişini ve site verilerini silerseniz ilerleme de silinir.
 - Gizli (incognito) pencerede ilerleme kaydedilmez.
 
+## Yeni sürüme geçme
+
+**Önerimiz:** Eski klasörü silin, yenisini aynı yere koyun. Yıldızlar silinmez, çünkü klasörde değil tarayıcıda saklanır.
+
+1. Ana sayfanın en altındaki sürüm numarasına bakın (örneğin **Sürüm 8**) ve kursun açık olduğu sekmeyi kapatın.
+2. Eski `almanca-main` klasörünü silin. **İndirilenler** klasöründe eski `almanca-main.zip` dosyası duruyorsa onu da silin.
+3. Yeni sürümü [Bilgisayara indirme](#bilgisayara-indirme) bölümündeki gibi indirin ve ZIP dosyasını açın.
+4. İçinde `index.html` bulunan `almanca-main` klasörünü eski klasörün bulunduğu yere taşıyın. Klasörün adını değiştirmeyin. Böylece Masaüstü kısayolunuz da çalışmaya devam eder.
+5. Kursu **her zamanki tarayıcınızda** açın. En alttaki sürüm numarası büyümüş, yıldızlar yerinde olmalıdır.
+
+**Eski klasörün üzerine kopyalasam olur mu?** Olur. Windows sorarsa **Hedefteki dosyaları değiştir**'i seçin. Yine de silip yeniden koymanızı öneririz: Eski dosyalar geride kalmaz, iki sürüm birbirine karışmaz.
+
+**Dikkat:** Yeni sürüme geçerken tarayıcının geçmişini ya da site verilerini silmeyin ve **İlerlemeyi sıfırla** düğmesine basmayın. Bunlar yıldızları siler.
+
 ## Tablette kullanma
 
 Tabletlerde kullanım mevcut versiyon ile mümkün değil. Talep olursa, ileriki versiyonlarda bu özellik eklenebilir. 
